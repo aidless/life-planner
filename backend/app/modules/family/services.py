@@ -1,6 +1,6 @@
 """Family module services."""
 
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from typing import Any, Dict, List
 
 from sqlalchemy import select
@@ -65,6 +65,25 @@ def list_interactions(db: Session, user_id: int, days: int = 30) -> List[Interac
     return list(db.execute(stmt).scalars().all())
 
 
+def _next_birthday(bday: date, today: date) -> date:
+    """Next occurrence of a birthday, observing Feb-29 on Feb-28 in non-leap years.
+
+    `bday.replace(year=...)` raises ValueError for 02-29 when the target year
+    is not a leap year (2026, 2027, ...), which used to escape as a 500 on
+    /api/family/upcoming and silently zeroed the dashboard family dimension.
+    """
+    def _in_year(year: int) -> date:
+        try:
+            return bday.replace(year=year)
+        except ValueError:  # Feb 29 in a non-leap year
+            return date(year, 2, 28)
+
+    nxt = _in_year(today.year)
+    if nxt < today:
+        nxt = _in_year(today.year + 1)
+    return nxt
+
+
 def get_upcoming_birthdays(db: Session, user_id: int, within_days: int = 30) -> List[Dict[str, Any]]:
     """Compute upcoming birthdays in next N days (ignore year, use MM-DD)."""
     members = list_members(db, user_id)
@@ -74,10 +93,7 @@ def get_upcoming_birthdays(db: Session, user_id: int, within_days: int = 30) -> 
         if not m.birthday:
             continue
         bday = datetime.strptime(str(m.birthday), "%Y-%m-%d").date()
-        # This year's birthday
-        next_bday = bday.replace(year=today.year)
-        if next_bday < today:
-            next_bday = next_bday.replace(year=today.year + 1)
+        next_bday = _next_birthday(bday, today)
         days_until = (next_bday - today).days
         if days_until <= within_days:
             result.append({
