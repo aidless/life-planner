@@ -100,7 +100,7 @@ export default function ExamAnalyzer() {
         suggestions: analysis?.suggestions || [],
         summary: analysis?.summary || "AI 分析已完成",
       });
-    } catch (err: any) {
+    } catch {
       // AI 调用失败时显示基础报告（不阻塞流程）
       setDiagnosis({
         exam_id: examId,

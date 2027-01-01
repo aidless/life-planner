@@ -67,7 +67,7 @@ export default function Learning() {
       message.success("书籍已添加");
       bookForm.resetFields();
       fetchAll();
-    } catch (err: any) {
+    } catch {
       message.error("添加失败");
     }
   };
@@ -78,7 +78,7 @@ export default function Learning() {
       message.success("课程已添加");
       courseForm.resetFields();
       fetchAll();
-    } catch (err: any) {
+    } catch {
       message.error("添加失败");
     }
   };
@@ -88,7 +88,7 @@ export default function Learning() {
       await apiClient.put(`/learning/books/${id}`, fields);
       message.success("已更新");
       fetchAll();
-    } catch (err: any) {
+    } catch {
       message.error("更新失败");
     }
   };
@@ -98,7 +98,7 @@ export default function Learning() {
       await apiClient.put(`/learning/courses/${id}`, fields);
       message.success("已更新");
       fetchAll();
-    } catch (err: any) {
+    } catch {
       message.error("更新失败");
     }
   };

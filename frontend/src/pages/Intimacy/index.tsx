@@ -68,7 +68,7 @@ export default function Intimacy() {
       message.success("关系已添加");
       relForm.resetFields();
       fetchAll();
-    } catch (err: any) {
+    } catch {
       message.error("添加失败");
     }
   };
@@ -83,7 +83,7 @@ export default function Intimacy() {
       message.success("纪念日已添加");
       annForm.resetFields();
       fetchAll();
-    } catch (err: any) {
+    } catch {
       message.error("添加失败");
     }
   };
