@@ -5,7 +5,7 @@ pydantic>=2.5.3
 pydantic-settings>=2.1.0
 
 # Database
-sqlalchemy[asyncio]==2.0.25
+sqlalchemy[asyncio]>=2.0.43,<2.1  # 2.0.25 在 Python 3.14 上 import 即崩（typing Generic 变更），2.0.43+ 才支持 3.14
 aiosqlite==0.19.0
 # psycopg2-binary==2.9.9  # Commented out - using SQLite for MVP
 # asyncpg==0.29.0  # Commented out - using SQLite for MVP
