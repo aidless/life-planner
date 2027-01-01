@@ -2,10 +2,10 @@
 fastapi>=0.109.0
 uvicorn[standard]>=0.27.0
 pydantic>=2.5.3
-pydantic-settings>=2.1.0
+pydantic-settings>=2.16.2
 
 # Database
-sqlalchemy[asyncio]==2.0.25
+sqlalchemy[asyncio]>=2.0.43,<2.1  # 2.0.25 在 Python 3.14 上 import 即崩（typing Generic 变更），2.0.43+ 才支持 3.14
 aiosqlite==0.19.0
 # psycopg2-binary==2.9.9  # Commented out - using SQLite for MVP
 # asyncpg==0.29.0  # Commented out - using SQLite for MVP
@@ -15,10 +15,10 @@ alembic==1.13.1
 python-jose[cryptography]==3.3.0
 passlib[bcrypt]==1.7.4
 bcrypt==4.0.1  # passlib 1.7.4 reads bcrypt.__about__, removed in 4.1+/5.x
-python-multipart==0.0.6
+python-multipart==0.0.31
 
 # Environment and config
-python-dotenv==1.0.0
+python-dotenv==1.2.4
 
 # CORS and middleware
 # starlette==0.36.3  # Let pip resolve dependency
@@ -26,7 +26,7 @@ python-dotenv==1.0.0
 # OCR and AI (optional for MVP)
 # paddlepaddle==2.6.0  # Commented out - OCR optional for MVP
 # paddleocr==2.7.0.3  # Commented out - OCR optional for MVP
-anthropic==0.8.1
+anthropic==0.102.0
 
 # Utilities
 httpx==0.28.1
@@ -36,8 +36,8 @@ httpx==0.28.1
 # requests==2.31.0  # Commented out - optional for MVP
 
 # Development
-pytest==7.4.4
-pytest-asyncio==0.23.3
+pytest==9.0.3
+pytest-asyncio==1.4.1.post1
 # httpx==0.28.1  # Commented out - duplicate
 
 # Trust-boundary middleware uses PyJWT directly (separate from python-jose)
