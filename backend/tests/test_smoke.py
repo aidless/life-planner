@@ -167,3 +167,22 @@ def test_ai_chat_handles_no_api_key_gracefully(client, db_available):
     finally:
         if saved_key is not None:
             os.environ["ANTHROPIC_API_KEY"] = saved_key
+
+
+def test_access_token_roundtrip_and_expiration(monkeypatch):
+    """Valid application tokens round trip and expired tokens are rejected."""
+    import secrets
+
+    import jwt
+
+    from app.modules.auth import services
+
+    monkeypatch.setattr(services.settings, "SECRET_KEY", secrets.token_urlsafe(48))
+    claims = {"sub": "42"}
+    token = services.create_access_token(claims)
+    decoded = services.decode_access_token(token)
+    assert decoded is not None and decoded["sub"] == claims["sub"]
+    assert "exp" in decoded and "exp" not in claims
+    expired = jwt.encode({**claims, "exp": 1}, services.settings.SECRET_KEY, algorithm=services.settings.ALGORITHM)
+    assert services.decode_access_token(expired) is None
+    assert services.decode_access_token("invalid") is None

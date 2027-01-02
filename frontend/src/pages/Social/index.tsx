@@ -75,7 +75,7 @@ export default function Social() {
       message.success("联系人已添加");
       contactForm.resetFields();
       fetchAll();
-    } catch (err: any) {
+    } catch {
       message.error("添加失败");
     }
   };
