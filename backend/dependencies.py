@@ -40,7 +40,7 @@ async def get_current_user(
     Raises:
         UnauthorizedException: If token is invalid or expired
     """
-    from jose import JWTError, jwt
+    import jwt
     
     token = credentials.credentials
     
@@ -63,7 +63,7 @@ async def get_current_user(
             "exp": payload.get("exp"),
         }
         
-    except JWTError as e:
+    except (jwt.InvalidTokenError, TypeError, ValueError) as e:
         logger.warning(f"JWT decode error: {e}")
         raise UnauthorizedException("Invalid or expired token")
     except Exception as e:

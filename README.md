@@ -12,8 +12,8 @@
 openapi_paths: 71
 openapi_operations: 106
 backend_modules: 19
-tests_collected: 83
-tests_passed_default: 65
+tests_collected: 84
+tests_passed_default: 66
 tests_skipped_default: 18
 coming_soon_dimensions: health,finance,habits
 <!-- honesty:end -->
