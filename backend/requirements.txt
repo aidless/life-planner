@@ -12,8 +12,9 @@ aiosqlite==0.19.0
 alembic==1.13.1
 
 # Authentication
-passlib[bcrypt]==1.7.4
-bcrypt==4.0.1  # passlib 1.7.4 reads bcrypt.__about__, removed in 4.1+/5.x
+# Existing passlib bcrypt hashes remain readable. New hashes cover the full UTF-8 input.
+bcrypt==5.1.0
+argon2-cffi==25.1.0
 python-multipart==0.0.31
 
 # Environment and config

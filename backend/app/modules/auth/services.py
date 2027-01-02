@@ -2,8 +2,10 @@
 
 from datetime import datetime, timedelta, timezone
 
+import bcrypt
 import jwt
-from passlib.context import CryptContext
+from argon2 import PasswordHasher
+from argon2.exceptions import InvalidHashError, VerificationError
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
@@ -11,17 +13,28 @@ from app.modules.auth.models import User
 from app.modules.auth.schemas import UserRegister
 
 settings = get_settings()
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+_password_hasher = PasswordHasher()
 
 
 def hash_password(password: str) -> str:
-    """Hash a plain-text password."""
-    return pwd_context.hash(password)
+    """Use Argon2id so even the longest accepted UTF-8 passwords fit."""
+    return _password_hasher.hash(password)
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    """Verify a plain-text password against its hash."""
-    return pwd_context.verify(plain_password, hashed_password)
+    """Read existing bcrypt records without modifying them during login."""
+    try:
+        if hashed_password.startswith(("$2a$", "$2b$", "$2y$")):
+            # Only legacy passlib records use bcrypt's historical byte limit.
+            # New passwords are never truncated or written in this format.
+            if "\x00" in plain_password:
+                return False
+            return bcrypt.checkpw(plain_password.encode("utf-8")[:72], hashed_password.encode("ascii"))
+        if not hashed_password.startswith("$argon2id$"):
+            return False
+        return _password_hasher.verify(hashed_password, plain_password)
+    except (VerificationError, InvalidHashError, ValueError):
+        return False
 
 
 def create_access_token(data: dict) -> str:

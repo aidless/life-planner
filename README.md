@@ -12,8 +12,8 @@
 openapi_paths: 71
 openapi_operations: 106
 backend_modules: 19
-tests_collected: 84
-tests_passed_default: 66
+tests_collected: 85
+tests_passed_default: 67
 tests_skipped_default: 18
 coming_soon_dimensions: health,finance,habits
 <!-- honesty:end -->
@@ -72,6 +72,12 @@ make check
 `backend/data_pipeline/crawlers/province_easy.py` 能为河南、广东写出 `source: "mock"` 的假数据。本次在已提交的 JSON 里没有找到 `"source": "mock"`。`backend/data/raw/DATA_DOWNLOAD_CHECKLIST.md` 仍把广东 2024 标成待下载，和树上的 JSON 不一致，不能拿那份清单当库存。
 
 本次没有重新下载考试院文件，也没有对照官网复核。文件里的年份和 `source` 字符串就是来源说明；它们不是录取建议。`confidence` 字段是档位常数（`confidence_kind: unvalidated_constant`），不是测过的概率。
+
+## 密码兼容性
+
+旧版 Passlib 创建的 bcrypt 记录仍可登录，验证时沿用原有的 72 字节上限。登录不会改写数据库里的密码记录。新注册使用 Argon2id，保留完整的 UTF-8 输入，现有的 128 字符字段可容纳编码结果。
+
+升级时请先更新所有验证登录的后端实例，再开放新注册。旧版只支持 bcrypt，直接回退后将无法验证新注册的账号。
 
 ## Docker Compose
 
