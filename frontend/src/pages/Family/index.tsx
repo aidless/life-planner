@@ -89,7 +89,7 @@ export default function Family() {
       message.success("成员已添加");
       memberForm.resetFields();
       fetchAll();
-    } catch (err: any) {
+    } catch {
       message.error("添加失败");
     }
   };

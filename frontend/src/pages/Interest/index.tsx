@@ -64,7 +64,7 @@ export default function Interest() {
       message.success("兴趣已添加");
       interestForm.resetFields();
       fetchAll();
-    } catch (err: any) {
+    } catch {
       message.error("添加失败");
     }
   };

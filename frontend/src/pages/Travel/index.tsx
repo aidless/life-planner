@@ -68,7 +68,7 @@ export default function Travel() {
       message.success("旅行已添加");
       tripForm.resetFields();
       fetchAll();
-    } catch (err: any) {
+    } catch {
       message.error("添加失败");
     }
   };
@@ -79,7 +79,7 @@ export default function Travel() {
       message.success("心愿单已添加");
       bucketForm.resetFields();
       fetchAll();
-    } catch (err: any) {
+    } catch {
       message.error("添加失败");
     }
   };

@@ -12,9 +12,9 @@ aiosqlite==0.19.0
 alembic==1.13.1
 
 # Authentication
-python-jose[cryptography]==3.3.0
-passlib[bcrypt]==1.7.4
-bcrypt==4.0.1  # passlib 1.7.4 reads bcrypt.__about__, removed in 4.1+/5.x
+# Existing passlib bcrypt hashes remain readable. New hashes cover the full UTF-8 input.
+bcrypt==5.1.0
+argon2-cffi==25.1.0
 python-multipart==0.0.31
 
 # Environment and config
@@ -26,19 +26,19 @@ python-dotenv==1.2.4
 # OCR and AI (optional for MVP)
 # paddlepaddle==2.6.0  # Commented out - OCR optional for MVP
 # paddleocr==2.7.0.3  # Commented out - OCR optional for MVP
-anthropic==0.8.1
+anthropic==0.102.0
 
 # Utilities
-httpx==0.26.0
+httpx==0.28.1
 # pandas==2.1.4  # Commented out - optional for MVP
 # openpyxl==3.1.2  # Commented out - optional for MVP
 # xlrd==2.0.1  # Commented out - optional for MVP
 # requests==2.31.0  # Commented out - optional for MVP
 
 # Development
-pytest==7.4.4
-pytest-asyncio==0.23.3
-# httpx==0.26.0  # Commented out - duplicate
+pytest==9.0.3
+pytest-asyncio==1.4.1.post1
+# httpx==0.28.1  # Commented out - duplicate
 
-# Trust-boundary middleware uses PyJWT directly (separate from python-jose)
-PyJWT>=2.8.0
+# Authentication and trust-boundary middleware share one JWT implementation.
+PyJWT[crypto]>=2.15.1,<3
