@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
+# AUTHOR_PATH: F:/life-planner and F:\\life-planner below are the original author's Windows checkout.
+# git clone, Docker Compose, and make check do not create that directory.
 """
 重新导入广东2024/2025年数据
 """
 
-import json
 import re
 import asyncio
 import sys

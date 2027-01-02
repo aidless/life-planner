@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
+# AUTHOR_PATH: F:/life-planner and F:\\life-planner below are the original author's Windows checkout.
+# git clone, Docker Compose, and make check do not create that directory.
 """
 访问高考直通车专业分数线查询页面
 """
 
-import json
 from playwright.sync_api import sync_playwright
 
 

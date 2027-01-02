@@ -62,7 +62,7 @@ export default function Meaning() {
       message.success("价值观已添加");
       valueForm.resetFields();
       fetchAll();
-    } catch (err: any) {
+    } catch {
       message.error("添加失败");
     }
   };
@@ -73,7 +73,7 @@ export default function Meaning() {
       message.success("已更新");
       setEditingValue(null);
       fetchAll();
-    } catch (err: any) {
+    } catch {
       message.error("更新失败");
     }
   };
@@ -95,7 +95,7 @@ export default function Meaning() {
       setPurposeModalOpen(false);
       purposeForm.resetFields();
       fetchAll();
-    } catch (err: any) {
+    } catch {
       message.error("更新失败");
     }
   };

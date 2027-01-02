@@ -1,7 +1,7 @@
 # CI for life-planner
-# FastAPI + React app. The verify job keeps the existing fail-closed
-# byte-compile / markdown / secret gates; tests and frontend run the real
-# consumer path (60 backend tests + lint + typecheck + production build).
+# verify / mutation-control / secret-scan stay as they are.
+# tests and frontend call the Makefile targets. Counts live in the README
+# honesty block and are recomputed by backend/tests/test_honesty_drift.py.
 name: CI
 
 on:
@@ -10,13 +10,20 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
 
   verify:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: "3.12"
       - name: Byte-compile every tracked Python file
@@ -54,11 +61,12 @@ jobs:
           print('all relative Markdown links resolve')
           PY
   mutation-control:
+    timeout-minutes: 30
     name: The byte-compile gate can fail
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: "3.12"
       - name: Break one tracked Python file and require a non-zero exit
@@ -111,6 +119,7 @@ jobs:
           echo "OK: the byte-compile gate rejected the corrupted file"
 
   secret-scan:
+    timeout-minutes: 30
     # Full history: a key leaked in an old commit is still a live key. The CLI is
     # used rather than gitleaks-action, which needs GITHUB_TOKEN to scan pull
     # requests and so turns every Dependabot PR red for an unrelated reason --
@@ -118,7 +127,7 @@ jobs:
     # take effect until the branch is regenerated. Pinned, not latest.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
       - name: gitleaks (full history)
@@ -130,33 +139,28 @@ jobs:
           /tmp/gitleaks detect --source . --redact --no-banner --verbose
 
   tests:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: "3.12"
       - name: Install backend + test dependencies
         run: python -m pip install -r backend/requirements-dev.txt
-      - name: Pytest (60 core tests; B4 integration opt-in)
-        run: python -m pytest -q
+      - name: Pytest and mypy (make check-backend)
+        run: make check-backend
 
   frontend:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: 20
       - name: Install
         working-directory: frontend
         run: npm install --no-audit --no-fund
-      - name: Lint
-        working-directory: frontend
-        run: npm run lint
-      - name: Typecheck
-        working-directory: frontend
-        run: npx tsc --noEmit
-      - name: Production build
-        working-directory: frontend
-        run: npm run build
+      - name: Lint, typecheck, production build (make check-frontend)
+        run: make check-frontend

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# AUTHOR_PATH: F:/life-planner and F:\\life-planner below are the original author's Windows checkout.
+# git clone, Docker Compose, and make check do not create that directory.
 """
 批量爬取多省份2025年投档线PDF数据
 """
@@ -56,7 +58,7 @@ def extract_pdf_links():
                     pdf_links[province_name] = pdf_url
                     print(f"找到PDF: {pdf_url}")
                 else:
-                    print(f"未找到PDF链接")
+                    print("未找到PDF链接")
                     
             except Exception as e:
                 print(f"访问 {province_name} 失败: {e}")

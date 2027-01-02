@@ -1,7 +1,7 @@
 """Dashboard module services — 12 维度健康度聚合."""
 
-from datetime import datetime, timedelta
-from typing import Any, Dict, List
+from datetime import datetime
+from typing import List
 
 from sqlalchemy.orm import Session
 
@@ -267,7 +267,7 @@ def build_dashboard(user_id: int, db: Session) -> DashboardResponse:
 
     milestones.sort(key=lambda m: m.days_until)
 
-    # AI 推荐（基于最低 2 个维度）
+    # Fixed templates for the lowest scores. Not a model call.
     sorted_dims = sorted(dimensions, key=lambda d: d.score)
     recommendations: List[AIRecommendation] = []
     for d in sorted_dims[:3]:

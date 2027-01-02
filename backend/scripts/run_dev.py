@@ -4,6 +4,7 @@ Quick-start dev server for life-planner.
 Usage:
     python scripts/run_dev.py
     python scripts/run_dev.py --port 8765
+    # 8765 is only this script's default. README and deploy/docker-compose.yml use 8000.
     python scripts/run_dev.py --no-reload
 
 What it does:
@@ -113,7 +114,7 @@ def main() -> int:
         return subprocess.call(cmd, stdin=None, stdout=None, stderr=None)
     except FileNotFoundError as e:
         print(f"[run_dev] FAILED: {e}", flush=True)
-        print(f"[run_dev] Is uvicorn installed? Try:", flush=True)
+        print("[run_dev] Is uvicorn installed? Try:", flush=True)
         print(f"  {sys.executable} -m pip install uvicorn[standard]", flush=True)
         return 1
     except KeyboardInterrupt:

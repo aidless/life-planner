@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# AUTHOR_PATH: F:/life-planner and F:\\life-planner below are the original author's Windows checkout.
+# git clone, Docker Compose, and make check do not create that directory.
 """
 检查山东XLS文件结构
 """
@@ -13,9 +15,9 @@ def inspect_xls(filepath):
     
     print(f"总行数: {len(df)}")
     print(f"\n列名: {list(df.columns)}")
-    print(f"\n前5行数据:")
+    print("\n前5行数据:")
     print(df.head())
-    print(f"\n数据类型:")
+    print("\n数据类型:")
     print(df.dtypes)
 
 

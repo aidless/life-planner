@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# AUTHOR_PATH: F:/life-planner and F:\\life-planner below are the original author's Windows checkout.
+# git clone, Docker Compose, and make check do not create that directory.
 """
 导入山东2024/2025年数据（XLS格式）
 """
@@ -29,7 +31,7 @@ def parse_shandong_xls(filepath, year):
             break
     
     if header_row is None:
-        print(f"  未找到表头行")
+        print("  未找到表头行")
         return []
     
     print(f"  表头在第 {header_row + 1} 行")

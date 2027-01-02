@@ -7,15 +7,15 @@ Provides:
 - get_current_active_user: Current active user dependency
 """
 
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.ext.asyncio import AsyncSession
-from typing import Optional, Any
+from typing import Optional
 import logging
 
 from config import settings
 from database import get_db
-from shared.exceptions import UnauthorizedException, ForbiddenException
+from shared.exceptions import UnauthorizedException
 
 logger = logging.getLogger(__name__)
 
@@ -40,7 +40,7 @@ async def get_current_user(
     Raises:
         UnauthorizedException: If token is invalid or expired
     """
-    from jose import JWTError, jwt
+    import jwt
     
     token = credentials.credentials
     
@@ -63,7 +63,7 @@ async def get_current_user(
             "exp": payload.get("exp"),
         }
         
-    except JWTError as e:
+    except (jwt.InvalidTokenError, TypeError, ValueError) as e:
         logger.warning(f"JWT decode error: {e}")
         raise UnauthorizedException("Invalid or expired token")
     except Exception as e:

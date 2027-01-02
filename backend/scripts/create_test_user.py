@@ -1,11 +1,12 @@
+# AUTHOR_PATH: F:/life-planner and F:\\life-planner below are the original author's Windows checkout.
+# git clone, Docker Compose, and make check do not create that directory.
 import asyncio
 import sys
 sys.path.insert(0, 'F:/life-planner/backend')
 
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone
 from sqlalchemy import text
-from database import AsyncSessionLocal, engine
-from shared.base_model import Base
+from database import AsyncSessionLocal
 import uuid
 
 async def main():

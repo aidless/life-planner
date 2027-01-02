@@ -167,3 +167,44 @@ def test_ai_chat_handles_no_api_key_gracefully(client, db_available):
     finally:
         if saved_key is not None:
             os.environ["ANTHROPIC_API_KEY"] = saved_key
+
+
+def test_access_token_roundtrip_and_expiration(monkeypatch):
+    """Valid application tokens round trip and expired tokens are rejected."""
+    import secrets
+
+    import jwt
+
+    from app.modules.auth import services
+
+    monkeypatch.setattr(services.settings, "SECRET_KEY", secrets.token_urlsafe(48))
+    claims = {"sub": "42"}
+    token = services.create_access_token(claims)
+    decoded = services.decode_access_token(token)
+    assert decoded is not None and decoded["sub"] == claims["sub"]
+    assert "exp" in decoded and "exp" not in claims
+    expired = jwt.encode({**claims, "exp": 1}, services.settings.SECRET_KEY, algorithm=services.settings.ALGORITHM)
+    assert services.decode_access_token(expired) is None
+    assert services.decode_access_token("invalid") is None
+
+
+def test_password_formats_and_long_unicode_input():
+    """Check legacy reads, schema capacity and distinct full-length inputs."""
+    import secrets
+
+    import bcrypt
+
+    from app.modules.auth.services import hash_password, verify_password
+
+    sample = secrets.token_urlsafe(24)
+    old = bcrypt.hashpw(sample.encode(), bcrypt.gensalt()).decode()
+    assert verify_password(sample, old)
+    assert not verify_password(sample + "!", old)
+    long_input = "测" * 30 + sample
+    current = hash_password(long_input)
+    assert current.startswith("$argon2id$") and len(current) <= 128
+    assert verify_password(long_input, current)
+    assert not verify_password(long_input + "!", current)
+    assert not verify_password(sample, "invalid")
+    assert not verify_password(sample, "$2b$invalid")
+    assert not verify_password(sample, "$argon2id$invalid")

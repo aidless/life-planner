@@ -1,0 +1,16 @@
+{
+  "tool": "life-planner",
+  "method": "AST static analysis (stdlib ast), median of 5 reps",
+  "structure": {
+    "business_modules_apirouter": 19,
+    "test_files": 8,
+    "test_functions": 79
+  },
+  "timing": {
+    "full_parse_s": 0.052405,
+    "router_count_median_s": 0.041071,
+    "min_s": 0.040806,
+    "max_s": 0.042221
+  },
+  "note": "AST counts from this run only. OpenAPI totals are locked by backend/tests/test_honesty_drift.py. Timing is one machine, not a performance claim."
+}
