@@ -28,6 +28,6 @@ Claude 只在设置了 `ANTHROPIC_API_KEY` 时被调用。没有 key 时 `AIClie
 
 `backend/app/config.py` 在 `SECRET_KEY` 和 `JWT_SECRET_KEY` 都为空时，用 `secrets.token_urlsafe` 生成进程内密钥。开发 compose 允许这个空值。重启后旧 token 失效。生产 compose 用 `${SECRET_KEY:?...}` 拒绝空密钥。
 
-`backend/app/middleware/trust_bd.py` 在可选的 `trust_cap` 能被导入时才会挂上。那个文件把 JWT 解码设成 `verify_signature: False`，并且在 `LIFE_PLANNER_SECRET` 缺省时使用字符串 `dev-secret-key-change-in-prod`。它用的不是应用的 `SECRET_KEY`。普通克隆导入失败，`main.py` 只打一条 warning，中间件不启用。这不是一道开着的安全边界。不要把「中间件文件存在」说成请求已被能力系统拦住。
+`backend/app/middleware/trust_bd.py` 只有在仓库外的 `trust_cap` 可导入时才会挂载。这个可选审计层仍使用 `verify_signature: False` 和开发环境的默认值，不能作为认证依据。受保护的路由需要使用应用现有的登录校验。离线套件跳过 B4 集成测试，不能据此宣称通过了生产鉴权验收。
 
 作者机器上的 `F:/life-planner` 路径如果被某条脚本拿去打开数据库，在这台机器上会失败。它们不是部署路径。带这个路径的源文件在开头有 AUTHOR_PATH 标记。

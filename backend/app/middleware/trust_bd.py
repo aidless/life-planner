@@ -22,7 +22,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 
 # AUTHOR_PATH: the relative path below points at a checkout that lived outside
 # this repository on the original author's machine (test/2026-07-16-11-16-52).
-# git clone does not create it. Import fails closed in main.py when trust_cap
+# git clone does not create it. The audit middleware is disabled in main.py when trust_cap
 # is missing. This module also skips JWT signature checks and has a hardcoded
 # LIFE_PLANNER_SECRET fallback; see FAILURE_MODES.md.
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "../../../../../test/2026-07-16-11-16-52/capability/src"))
